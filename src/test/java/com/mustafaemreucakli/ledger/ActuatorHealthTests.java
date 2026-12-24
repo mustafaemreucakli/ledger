@@ -10,7 +10,7 @@ import org.springframework.test.web.servlet.client.RestTestClient;
 @AutoConfigureRestTestClient
 class ActuatorHealthTests {
 	@Test
-	void isHealthEndpointUp(@Autowired RestTestClient restTestClient) {
+	void healthEndpointReturnsUp(@Autowired RestTestClient restTestClient) {
 		restTestClient
 			.get()
 			.uri("/actuator/health")
