@@ -4,7 +4,7 @@ An open-source double-entry ledger service.
 
 ## Status
 
-In development. The project skeleton and the health endpoint are in place; no business features are implemented yet.
+In development. The project skeleton, the health endpoint and the PostgreSQL setup are in place; no business features are implemented yet.
 
 ## Architecture
 
@@ -23,16 +23,28 @@ Architecture decisions are recorded in [docs/adr](docs/adr).
 ## Requirements
 
 - JDK 21
+- Docker with Docker Compose (both are included in Docker Desktop)
 
-Maven does not need to be installed; the Maven Wrapper downloads it.
+Maven and PostgreSQL do not need to be installed: the Maven Wrapper downloads Maven, and PostgreSQL runs in Docker.
 
 ## Getting started
 
 ```bash
 git clone https://github.com/mustafaemreucakli/ledger.git
 cd ledger
-./mvnw spring-boot:run
+cp .env.example .env
 ```
+
+Set `POSTGRES_PASSWORD` in `.env`. The file is ignored by Git and must not be committed.
+
+Start PostgreSQL, then run the application with the `local` profile:
+
+```bash
+docker compose up -d
+./mvnw spring-boot:run -Dspring-boot.run.profiles=local
+```
+
+Flyway applies the migrations in `src/main/resources/db/migration` at startup. Without a profile the application does not start, because no database is configured.
 
 In another terminal, check that the application is up:
 
@@ -48,16 +60,16 @@ Build the project and run all tests:
 ./mvnw verify
 ```
 
+The tests need only a running Docker, not `.env` or `docker compose up`. They start their own temporary PostgreSQL with Testcontainers, using the image version from `compose.yaml`.
+
 ## Technology
 
-In use: Java 21, Spring Boot 4.2.1, Maven.
+In use: Java 21, Spring Boot 4.2.1, Maven, PostgreSQL 18, Flyway, Testcontainers. Flyway and Testcontainers versions are managed by the Spring Boot BOM.
 
 The libraries below are planned and not added yet. Their compatibility with Spring Boot 4.2.1 was checked in advance:
 
 | Library | Version | Source of the check | Checked on |
 | --- | --- | --- | --- |
-| Flyway | 12.11.0 | Managed by the Spring Boot 4.2.1 BOM | 2026-12-23 |
-| Testcontainers | 2.0.5 | Managed by the Spring Boot 4.2.1 BOM | 2026-12-23 |
 | Spring for Apache Kafka | 4.2.1 | Managed by the Spring Boot 4.2.1 BOM | 2026-12-23 |
 | springdoc-openapi | 3.3.0 | [springdoc compatibility matrix](https://springdoc.org/#what-is-the-compatibility-matrix-of-springdoc-openapi-with-spring-boot) (not managed by Spring Boot) | 2026-12-23 |
 
