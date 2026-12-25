@@ -1,0 +1,1 @@
+-- Baseline: starts the versioned schema history. Business tables come in later migrations.
