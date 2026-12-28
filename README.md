@@ -1,10 +1,12 @@
 # Ledger
 
+[![CI](https://github.com/mustafaemreucakli/ledger/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mustafaemreucakli/ledger/actions/workflows/ci.yml)
+
 An open-source double-entry ledger service.
 
 ## Status
 
-In development. The project skeleton, the health endpoint and the PostgreSQL setup are in place; no business features are implemented yet.
+In development. The project skeleton, the health endpoint, the PostgreSQL setup and the CI workflow are in place; no business features are implemented yet.
 
 ## Architecture
 
