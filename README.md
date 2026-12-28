@@ -17,7 +17,7 @@ Ledger is a modular monolith: it is built, deployed and run as a single applicat
 | `account` | Accounts and their basic information |
 | `ledger` | Money movements as double-entry ledger entries |
 | `transfer` | Requests to transfer money between accounts |
-| `common` | Small shared types without business rules |
+| `common` | Small shared value types, such as money, that check only their own validity |
 | `config` | Spring and framework configuration |
 
 Architecture decisions are recorded in [docs/adr](docs/adr). The domain terms and the ER diagram are in [docs/domain.md](docs/domain.md).
