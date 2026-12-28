@@ -7,15 +7,17 @@ with these meanings.
 
 | Term | Meaning |
 | --- | --- |
-| Account | Holds a balance in a single currency, which never changes. Its type is `CUSTOMER` or `SYSTEM`. |
+| Account | Holds a balance in a single currency that never changes. Its type is `CUSTOMER` or `SYSTEM`. |
 | Transaction | A movement of money, made of at least two entries in the same currency that sum to zero. |
-| Entry | The signed amount that one transaction adds to one account: negative when money leaves the account, positive when it enters. |
+| Entry | The signed amount that one transaction adds to one account, never zero: negative when money leaves the account, positive when it enters. |
 | System account | An account that belongs to the ledger itself, not to a customer. It is the other side of a transaction when money enters or leaves the ledger, so its balance can be negative. |
 | Reversal | A new transaction that cancels an earlier one by repeating its entries with opposite signs. The earlier transaction is not changed. |
 | Balance | The sum of all entries of an account. It is stored on the account row, see [ADR 0002](adr/0002-balance-strategy.md). |
 
 "Transaction" alone always means a ledger transaction. The database concept is
 always written as "database transaction".
+
+Whether a customer account can have a negative balance is not decided yet.
 
 Amounts are integers in minor units (kuruş or cent), see
 [ADR 0001](adr/0001-money-representation.md).
@@ -40,18 +42,18 @@ erDiagram
     ACCOUNT ||--o{ ENTRY : "has"
     TRANSACTION ||--|{ ENTRY : "consists of"
     ACCOUNT {
-        id id PK
+        identifier id PK
         AccountType type
         Currency currency
         long balance "minor units"
     }
     TRANSACTION {
-        id id PK
+        identifier id PK
     }
     ENTRY {
-        id id PK
-        id transaction_id FK
-        id account_id FK
+        identifier id PK
+        identifier transaction_id FK
+        identifier account_id FK
         long amount "signed, minor units"
     }
 ```
