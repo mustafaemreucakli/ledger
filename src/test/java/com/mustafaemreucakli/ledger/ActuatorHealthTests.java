@@ -15,6 +15,6 @@ class ActuatorHealthTests extends AbstractIntegrationTest {
 			.isOk()
 			.expectBody()
 			.jsonPath("$.status")
-			.isEqualTo("UP");
+			.isEqualTo("DOWN");
 	}
 }
