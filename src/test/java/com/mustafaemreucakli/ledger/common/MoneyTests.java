@@ -37,6 +37,11 @@ class MoneyTests {
 		assertThatExceptionOfType(ArithmeticException.class).isThrownBy(() -> money.plus(other));
 	}
 
+	@Test
+	void supportsOnlyTryUsdAndEur() {
+		assertThat(Currency.values()).containsExactlyInAnyOrder(Currency.TRY, Currency.USD, Currency.EUR);
+	}
+
 	@ParameterizedTest
 	@ValueSource(strings = { "GBP", "try", "" })
 	void rejectsUnsupportedCurrencyCodes(String code) {
