@@ -20,7 +20,7 @@ Ledger is a modular monolith: it is built, deployed and run as a single applicat
 | `common` | Small shared types without business rules |
 | `config` | Spring and framework configuration |
 
-Architecture decisions are recorded in [docs/adr](docs/adr).
+Architecture decisions are recorded in [docs/adr](docs/adr). The domain terms and the ER diagram are in [docs/domain.md](docs/domain.md).
 
 ## Requirements
 
