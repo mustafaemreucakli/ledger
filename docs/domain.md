@@ -17,7 +17,11 @@ with these meanings.
 "Transaction" alone always means a ledger transaction. The database concept is
 always written as "database transaction".
 
-Whether a customer account can have a negative balance is not decided yet.
+Not decided yet:
+
+- Whether a customer account can have a negative balance.
+- How a reversal refers to the transaction it cancels, and whether a transaction
+  can be reversed more than once.
 
 Amounts are integers in minor units (kuruş or cent), see
 [ADR 0001](adr/0001-money-representation.md).
