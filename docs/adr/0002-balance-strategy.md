@@ -36,10 +36,10 @@ are saved together or not at all.
   stay bounded and the account row is not updated for every entry. Rejected
   because every read must combine two sources, and creating snapshots is an extra
   process to build and operate.
-- **Update the stored balance asynchronously:** the transaction that inserts the
-  entries does less work. Rejected because a balance read in the meantime is out
-  of date, so it cannot be relied on to decide whether an account has enough
-  money.
+- **Update the stored balance asynchronously:** the database transaction that
+  inserts the entries does less work. Rejected because a balance read in the
+  meantime is out of date, so it cannot be relied on to decide whether an account
+  has enough money.
 
 ## Consequences
 
@@ -49,8 +49,8 @@ are saved together or not at all.
 - Database transactions that update the same account wait for each other, because
   PostgreSQL holds a
   [row-level lock](https://www.postgresql.org/docs/18/explicit-locking.html)
-  until the transaction ends. System accounts that take part in many transactions
-  are affected most.
+  until the database transaction ends. System accounts that take part in many
+  transactions are affected most.
 - The stored balance can still drift from the entries through a bug or a manual
   change in the database. Until the reconciliation job exists, nothing detects
   this.
